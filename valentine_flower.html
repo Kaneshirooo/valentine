@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love 💜</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #2a0845, #120019);
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to   { opacity: 1; }
+}
+
+/* Main */
+.container {
+  text-align: center;
+  padding: 20px;
+  z-index: 5;
+  max-width: 650px;
+}
+
+h1 {
+  font-size: clamp(28px,5vw,42px);
+  color: #e0aaff;
+  text-shadow: 0 0 20px #c77dff;
+}
+
+/* Cute Cat */
+.cat {
+  margin: 20px auto;
+  width: 120px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.head {
+  width: 120px;
+  height: 100px;
+  background: #c77dff;
+  border-radius: 50%;
+  position: relative;
+}
+
+.ear {
+  width: 35px;
+  height: 35px;
+  background: #c77dff;
+  position: absolute;
+  top: -15px;
+  border-radius: 5px;
+  transform: rotate(45deg);
+}
+
+.ear.left { left: 10px; }
+.ear.right { right: 10px; }
+
+.eye {
+  width: 10px;
+  height: 14px;
+  background: #4b145f;
+  border-radius: 50%;
+  position: absolute;
+  top: 40px;
+}
+
+.eye.left { left: 35px; }
+.eye.right { right: 35px; }
+
+.mouth {
+  width: 30px;
+  height: 15px;
+  border-bottom: 3px solid #4b145f;
+  border-radius: 0 0 30px 30px;
+  position: absolute;
+  bottom: 25px;
+  left: 45px;
+}
+
+/* Bubble */
+.bubble {
+  background: rgba(255,255,255,.12);
+  padding: 12px 18px;
+  border-radius: 15px;
+  color: #ffd6ff;
+  font-size: 18px;
+  box-shadow: 0 0 15px rgba(199,125,255,.6);
+  margin-bottom: 10px;
+}
+
+/* Letter */
+.letter {
+  margin-top: 10px;
+  font-size: clamp(16px,3.5vw,20px);
+  line-height: 1.7;
+  color: #f5d9ff;
+  text-shadow: 0 0 10px rgba(199,125,255,.6);
+  min-height: 210px;
+  white-space: pre-line;
+}
+
+/* Buttons */
+button {
+  margin-top: 15px;
+  padding: 12px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg,#9d4edd,#c77dff);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(199,125,255,.6);
+  transition: transform .2s;
+}
+
+button:hover { transform: scale(1.1); }
+
+/* Proposal Screen */
+#proposal {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle,#3a0f5c,#120019);
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  text-align: center;
+}
+
+#proposal h2 {
+  font-size: 42px;
+  color: #ffd6ff;
+  text-shadow: 0 0 25px #c77dff;
+  margin-bottom: 20px;
+}
+
+.choice {
+  display: flex;
+  gap: 20px;
+}
+
+#noBtn {
+  background: linear-gradient(45deg,#ff4d6d,#ff758f);
+  position: relative;
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffd6ff;
+  border-radius: 50%;
+  animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(18); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<140;i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDelay=Math.random()*3+'s';
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="container">
+
+  <h1>Happy Valentine's Day 💜</h1>
+
+  <div class="cat">
+    <div class="head">
+      <div class="ear left"></div>
+      <div class="ear right"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="mouth"></div>
+    </div>
+  </div>
+
+  <div class="bubble">🐱 Happy Valentine’s Day! 💜</div>
+
+  <div id="letter" class="letter"></div>
+
+  <button onclick="openProposal()">Tap Me 💜</button>
+
+</div>
+
+<div id="proposal">
+  <h2>Will you be my forever? 💍💜</h2>
+  <div class="choice">
+    <button onclick="yesClick()">Yes 💜</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+</div>
+
+<script>
+const text = `My babyyyyy,
+
+happy valentine’s day! i love you so much babyyyyyy 💜
+
+thank you so much for treating me so well, thank you for loving me more than i deserve.
+no words can express how much i love you, you mean the world to me.
+i love you always, in all ways, forever.
+
+Happy Valentine’s Day, my babyyyyyy 💜`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("letter").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+typeWriter();
+
+function openProposal() {
+  document.getElementById("proposal").style.display = "flex";
+}
+
+/* No button runs away */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter", () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.position = "fixed";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+/* Yes clicked */
+function yesClick(){
+  document.getElementById("proposal").innerHTML = "<h2>YAY!! I LOVE YOU 💜🥹</h2>";
+  for(let i=0;i<60;i++){
+    let f=document.createElement('div');
+    f.className='firework';
+    f.style.left=Math.random()*100+'vw';
+    f.style.top=Math.random()*100+'vh';
+    f.style.animationDelay=Math.random()+'s';
+    document.body.appendChild(f);
+  }
+}
+</script>
+
+</body>
+</html>
